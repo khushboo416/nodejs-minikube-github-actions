@@ -30,4 +30,6 @@ jobs:
     - name: Test service
       run: |
         minikube service list
-        minikube service nodejs-app --url
+        SERVICE_URL=$(minikube service nodejs-app --url)
+        echo "Testing URL: $SERVICE_URL"
+        curl --fail --retry 10 --retry-delay 3 "$SERVICE_URL"
