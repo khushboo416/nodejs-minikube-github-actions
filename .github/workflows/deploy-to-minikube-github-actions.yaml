@@ -20,9 +20,10 @@ jobs:
     - name: Build Docker image
       run: |
         eval $(minikube docker-env)
-        docker build -t devopshint/node-app:latest .
+        docker buildx create --name minikube-builder --driver docker-container --driver-opt image=moby/buildkit:v0.20.2 --use
+        docker buildx inspect --bootstrap
+        docker buildx build --load -t devopshint/node-app:latest .
         docker images
-
     - name: Deploy to Minikube
       run: |
         kubectl apply -f k8s-node-app.yaml
